@@ -1,0 +1,46 @@
+{
+  "stage": "code-generation",
+  "upstream_ids": [
+    "FR1.1", "FR1.2", "FR1.3",
+    "FR2.1", "FR2.2", "FR2.3", "FR2.4", "FR2.5", "FR2.6", "FR2.7",
+    "FR3.1", "FR3.2", "FR3.3", "FR3.4",
+    "FR4.1", "FR4.2",
+    "FR5.1", "FR5.2", "FR5.3",
+    "FR6.1", "FR6.2", "FR6.3",
+    "NFR1", "NFR2", "NFR3", "NFR4", "NFR5", "NFR6"
+  ],
+  "coverage": [
+    { "id": "FR1.1", "status": "OK", "target": "src/components/ExploreFuture.js" },
+    { "id": "FR1.2", "status": "OK", "target": "src/components/MbaPathwaysPanel.js" },
+    { "id": "FR1.3", "status": "OK", "target": "src/components/ExploreFuture.js" },
+    { "id": "FR2.1", "status": "OK", "target": "src/lib/mbaPathways.js" },
+    { "id": "FR2.2", "status": "OK", "target": "src/components/MbaPathwaysPanel.js" },
+    { "id": "FR2.3", "status": "OK", "target": "src/lib/mbaPathways.js" },
+    { "id": "FR2.4", "status": "OK", "target": "src/lib/mbaPathways.js" },
+    { "id": "FR2.5", "status": "OK", "target": "src/lib/mbaPathways.js" },
+    { "id": "FR2.6", "status": "OK", "target": "src/components/MbaPathwaysPanel.js" },
+    { "id": "FR2.7", "status": "OK", "target": "src/lib/mbaPathways.js" },
+    { "id": "FR3.1", "status": "OK", "target": "src/lib/firebase/pathways.js" },
+    { "id": "FR3.2", "status": "OK", "target": "src/components/MbaPathwaysPanel.js" },
+    { "id": "FR3.3", "status": "OK", "target": "src/components/MbaPathwaysPanel.js" },
+    { "id": "FR3.4", "status": "OK", "target": "src/components/MbaPathwaysPanel.js" },
+    { "id": "FR4.1", "status": "OK", "target": "src/lib/mbaPathways.js" },
+    { "id": "FR4.2", "status": "OK", "target": "src/components/ExploreFuture.js" },
+    { "id": "FR5.1", "status": "OK", "target": "src/components/MbaPathwaysPanel.js" },
+    { "id": "FR5.2", "status": "OK", "target": "src/components/ChatWidget.js" },
+    { "id": "FR5.3", "status": "OK", "target": "src/components/MbaPathwaysPanel.js" },
+    { "id": "FR6.1", "status": "OK", "target": "data/mba-pathways.seed.json" },
+    { "id": "FR6.2", "status": "N/A", "target": "owner process: the project owner sets published in the Firebase console after review; the seed loads every record with published false" },
+    { "id": "FR6.3", "status": "OK", "target": "data/mba-pathways.seed.json" },
+    { "id": "NFR1", "status": "Deferred", "target": "one Firestore read at page load; the 2-second figure is not measured here, check it in the manual browser check" },
+    { "id": "NFR2", "status": "OK", "target": "firestore.rules" },
+    { "id": "NFR3", "status": "OK", "target": "src/components/MbaPathwaysPanel.js" },
+    { "id": "NFR4", "status": "OK", "target": "src/components/MbaPathwaysPanel.module.css" },
+    { "id": "NFR5", "status": "OK", "target": "src/lib/mbaPathways.test.js" },
+    { "id": "NFR6", "status": "OK", "target": "src/lib/firebase/pathways.js" }
+  ],
+  "reverse": [
+    { "id": "routeKey-and-order-fields", "status": "N/A", "target": "named in the plan Assumptions: ties a record to a route and sets display order" },
+    { "id": "fee.period-field", "status": "N/A", "target": "not in the plan: optional text so a per-year fee (study-abroad, Rs 20 to 30 lakh per year) is not shown as a total; reported as a deviation" }
+  ]
+}
