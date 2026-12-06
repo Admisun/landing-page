@@ -1,8 +1,15 @@
 "use client";
 
-import { useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import styles from './ExploreFuture.module.css';
-import { ArrowRight, Compass } from 'lucide-react';
+import { ArrowRight, ChevronDown, ChevronUp, Compass } from 'lucide-react';
+import MbaPathwaysPanel from './MbaPathwaysPanel';
+import { fetchPublishedPathways } from '@/lib/firebase/pathways';
+import { buildStats } from '@/lib/mbaPathways';
+
+const MBA_TAB = "MBA";
+const STUDY_ABROAD_TAB = "Study Abroad";
+const PANEL_ID = "mba-pathways-panel";
 
 const tabs = [
   "MBA",
@@ -18,11 +25,8 @@ const contentData = {
     title: "Master of Business Administration",
     desc: "Discover top B-schools, analyze average placements, and map your path to executive leadership.",
     image: "https://images.unsplash.com/photo-1523240795612-9a054b0db644?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
-    stats: [
-      { label: "Avg. ROI", value: "140%" },
-      { label: "Top Colleges", value: "50+" },
-      { label: "Placement Time", value: "3 mos" }
-    ]
+    // MBA stats are computed from the Firestore pathway records (see mbaStats below).
+    stats: []
   },
   "Engineering": {
     title: "Engineering & Technology",
@@ -78,10 +82,66 @@ const contentData = {
 
 export default function ExploreFuture() {
   const [activeTab, setActiveTab] = useState(tabs[0]);
+  const [panelOpen, setPanelOpen] = useState(false);
+  const [loadState, setLoadState] = useState({ status: 'loading', records: [] });
+  const [attempt, setAttempt] = useState(0);
+  const pathwaysButtonRef = useRef(null);
+  const tabsListRef = useRef(null);
   const activeContent = contentData[activeTab];
 
+  // Read the pathway records once at mount; Retry bumps `attempt` to re-run the read.
+  useEffect(() => {
+    let cancelled = false;
+    fetchPublishedPathways()
+      .then((records) => {
+        if (!cancelled) setLoadState({ status: 'ready', records });
+      })
+      .catch((error) => {
+        console.error('MBA pathways load failed:', error);
+        if (!cancelled) setLoadState({ status: 'error', records: [] });
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [attempt]);
+
+  const retryLoad = useCallback(() => {
+    setLoadState({ status: 'loading', records: [] });
+    setAttempt((count) => count + 1);
+  }, []);
+
+  // Stats are hidden while loading, on a failed read, and when nothing is published.
+  const mbaStats = useMemo(
+    () => (loadState.status === 'ready' ? buildStats(loadState.records) : null),
+    [loadState]
+  );
+  const stats = activeTab === MBA_TAB ? (mbaStats || []) : activeContent.stats;
+
+  // Switching tab closes the panel (FR1.3).
+  const selectTab = (tab) => {
+    setActiveTab(tab);
+    setPanelOpen(false);
+  };
+
+  const closePanel = useCallback(() => {
+    setPanelOpen(false);
+    pathwaysButtonRef.current?.focus();
+  }, []);
+
+  const openStudyAbroadTab = useCallback(() => {
+    setActiveTab(STUDY_ABROAD_TAB);
+    setPanelOpen(false);
+    requestAnimationFrame(() => {
+      tabsListRef.current
+        ?.querySelector(`[data-testid="explore-tab-${STUDY_ABROAD_TAB}"]`)
+        ?.focus();
+    });
+  }, []);
+
+  const isMbaTab = activeTab === MBA_TAB;
+
   return (
-    <section className={`section ${styles.exploreSection}`}>
+    <section id="explore-future" className={`section ${styles.exploreSection}`}>
       <div className="container">
         <div className={styles.header}>
           <div className={styles.iconWrapper}>
@@ -94,12 +154,13 @@ export default function ExploreFuture() {
         </div>
 
         <div className={styles.tabsContainer}>
-          <div className={styles.tabsList}>
+          <div className={styles.tabsList} ref={tabsListRef}>
             {tabs.map((tab) => (
               <button
                 key={tab}
                 className={`${styles.tabBtn} ${activeTab === tab ? styles.activeTab : ''}`}
-                onClick={() => setActiveTab(tab)}
+                onClick={() => selectTab(tab)}
+                data-testid={`explore-tab-${tab}`}
               >
                 {tab}
               </button>
@@ -116,21 +177,51 @@ export default function ExploreFuture() {
             <h3 className={styles.contentTitle}>{activeContent.title}</h3>
             <p className={styles.contentDesc}>{activeContent.desc}</p>
             
-            <div className={styles.statsGrid}>
-              {activeContent.stats.map((stat, idx) => (
-                <div key={idx} className={styles.statBox}>
-                  <div className={styles.statValue}>{stat.value}</div>
-                  <div className={styles.statLabel}>{stat.label}</div>
-                </div>
-              ))}
-            </div>
+            {stats.length > 0 && (
+              <div className={styles.statsGrid} data-testid="explore-stats">
+                {stats.map((stat, idx) => (
+                  <div key={idx} className={styles.statBox}>
+                    <div className={styles.statValue}>{stat.value}</div>
+                    <div className={styles.statLabel}>{stat.label}</div>
+                  </div>
+                ))}
+              </div>
+            )}
 
-            <button className={`btn btn-secondary ${styles.actionBtn}`}>
-              Explore {activeTab} Pathways
-              <ArrowRight size={18} style={{ marginLeft: '8px' }} />
-            </button>
+            {isMbaTab ? (
+              <button
+                ref={pathwaysButtonRef}
+                type="button"
+                className={`btn btn-secondary ${styles.actionBtn}`}
+                aria-expanded={panelOpen}
+                aria-controls={PANEL_ID}
+                onClick={() => (panelOpen ? closePanel() : setPanelOpen(true))}
+                data-testid="explore-mba-pathways-btn"
+              >
+                {panelOpen ? 'Hide pathways' : 'Explore MBA Pathways'}
+                {panelOpen
+                  ? <ChevronUp size={18} style={{ marginLeft: '8px' }} aria-hidden="true" />
+                  : <ChevronDown size={18} style={{ marginLeft: '8px' }} aria-hidden="true" />}
+              </button>
+            ) : (
+              <button className={`btn btn-secondary ${styles.actionBtn}`}>
+                Explore {activeTab} Pathways
+                <ArrowRight size={18} style={{ marginLeft: '8px' }} />
+              </button>
+            )}
           </div>
         </div>
+
+        {isMbaTab && panelOpen && (
+          <MbaPathwaysPanel
+            id={PANEL_ID}
+            status={loadState.status}
+            records={loadState.records}
+            onClose={closePanel}
+            onRetry={retryLoad}
+            onOpenStudyAbroad={openStudyAbroadTab}
+          />
+        )}
       </div>
     </section>
   );

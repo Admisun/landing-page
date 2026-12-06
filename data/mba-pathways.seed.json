@@ -1,0 +1,156 @@
+{
+  "notes": [
+    "Seed data for the Firestore collection mba_pathways. Loaded by scripts/seed-mba-pathways.mjs.",
+    "Sources: market research of 2026-12-06 plus a second research pass the same day (official ISB release, INSEAD, LBS, IIM fee and placement reports via Careers360 and Shiksha, UGC-DEB and university pages). Mostly third-party figures; the project owner must verify each record against the cited sources before publishing.",
+    "The seed file starts every record as published: false. Publish with the script's --publish option; --update never changes published.",
+    "A field with no sourced figure is null and shows as 'Not available' on the page. No figure here is estimated or invented. Each number says which year or batch it is for.",
+    "extraSources is an optional list (up to 5) of {label, url} links shown under 'More sources' on the card.",
+    "fee.period is optional: set only where the source states it. inrMin/inrMax are rupee amounts; rateDate is null because every fee stored here is already in INR (no conversion). Foreign-currency fees appear in the institutions list, quoted in their own currency."
+  ],
+  "records": [
+    {
+      "id": "full-time",
+      "routeKey": "full-time",
+      "order": 1,
+      "name": "Full-time MBA/PGDM (India)",
+      "summary": "Full-time MBA or PGDM at Indian business schools, admitted through national entrance exams and a selection round.",
+      "exams": "CAT (IIMs and most top schools), XAT (XLRI, XIMB), CMAT, NMAT (NMIMS), SNAP (Symbiosis), MAT. Exam windows run roughly November to April.",
+      "eligibility": "A bachelor's degree is required. Most institutes ask for about 50% aggregate marks; XAT sets no minimum itself, while XIMB asks for 55% and TAPMI and GIM for 50%. Final-year students can apply.",
+      "duration": "2 years (ISB PGP is 1 year).",
+      "fee": {
+        "currency": "INR",
+        "min": 1700000,
+        "max": 2750000,
+        "year": 2026,
+        "period": "total, 2 years",
+        "inrMin": 1700000,
+        "inrMax": 2750000,
+        "rateDate": null
+      },
+      "outcomes": "IIM Ahmedabad PGP 2025: average package about Rs 35.22 lakh a year, 395 of 406 eligible students placed (Shiksha). IIM Calcutta 2026: average about Rs 36 lakh a year (Careers360, one secondary source). ISB PGP Class of 2026: average Rs 37.29 lakh a year, 1,117 offers (ISB press release).",
+      "institutions": [
+        "IIM Ahmedabad, IIM Bangalore, IIM Calcutta (CAT)",
+        "XLRI Jamshedpur and XIMB Bhubaneswar (XAT)",
+        "NMIMS Mumbai (NMAT)",
+        "Symbiosis: SIBM Pune, SCMHRD (SNAP)",
+        "ISB Hyderabad and Mohali (PGP, 1 year)"
+      ],
+      "sourceUrl": "https://bschool.careers360.com/articles/top-12-mba-entrance-tests/",
+      "extraSources": [
+        { "label": "IIM fees 2026-28, old vs new IIMs (Careers360)", "url": "https://bschool.careers360.com/articles/iim-fees-vs-salary-2026-2028-mba-fee-2-years-average-package-median-package-college-wise-placement-latest-updates" },
+        { "label": "IIM Ahmedabad placements (Shiksha)", "url": "https://www.shiksha.com/college/iim-ahmedabad-indian-institute-of-management-vastrapur-307/placement" },
+        { "label": "ISB PGP Class of 2026 results (ISB)", "url": "https://www.isb.edu/news/press-releases/mohali-isb-graduates-25th-pgp-cohort-in-its-silver-jubilee-year" },
+        { "label": "XAT 2027 eligibility (Collegedunia)", "url": "https://collegedunia.com/articles/e-313-xat-2027-eligibility-criteria-graduation-final-year-applicants-and-work-experience-rules" },
+        { "label": "MBA entrance exams 2026-27 (BML Munjal University)", "url": "https://www.bmu.edu.in/social/mba-entrance-exams/" }
+      ],
+      "lastChecked": "2026-12-06",
+      "published": false
+    },
+    {
+      "id": "executive",
+      "routeKey": "executive",
+      "order": 2,
+      "name": "Executive MBA",
+      "summary": "One-year residential or about 18-month weekend programmes for working professionals.",
+      "exams": "GMAT or GRE for the IIM executive programmes.",
+      "eligibility": "4 to 5+ years of work experience: IIM Ahmedabad PGPX 4+; IIM Bangalore EPGP and IIM Calcutta MBAEx about 5; XLRI GMP at least 5. Some sites report older figures, so check each school.",
+      "duration": "One-year full-time residential at the IIMs; ISB PGPpro about 18 months, weekend format. Weekend options from about Rs 6 lakh.",
+      "fee": {
+        "currency": "INR",
+        "min": 3100000,
+        "max": 3620000,
+        "year": null,
+        "period": "total",
+        "inrMin": 3100000,
+        "inrMax": 3620000,
+        "rateDate": null
+      },
+      "outcomes": null,
+      "institutions": [
+        "IIM Ahmedabad (PGPX, about Rs 36.2 lakh for 2027-28)",
+        "IIM Bangalore (EPGP, Rs 31 to 33 lakh reported)",
+        "IIM Calcutta (MBAEx)",
+        "ISB (PGPpro, Rs 33.7 to 35.9 lakh; sources differ)",
+        "XLRI Jamshedpur (GMP)"
+      ],
+      "sourceUrl": "https://www.mba.com/explore-programs/choose-and-compare-programs/iima",
+      "extraSources": [
+        { "label": "ISB PGPpro vs IIM Ahmedabad PGPX (Masai)", "url": "https://www.masaischool.com/resources/isb-pgppro-vs-iim-ahmedabad-pgpx" },
+        { "label": "Executive MBA from the IIMs (Collegedunia)", "url": "https://collegedunia.com/articles/g-33294-executive-mba-from-iims" },
+        { "label": "Executive MBA India guide (Great Lakes)", "url": "https://www.greatlakes.edu.in/blog/executive-mba-program-india-fees-and-career/" }
+      ],
+      "lastChecked": "2026-12-06",
+      "published": false
+    },
+    {
+      "id": "online",
+      "routeKey": "online",
+      "order": 3,
+      "name": "Online / distance MBA",
+      "summary": "Online or distance MBA regulated by UGC-DEB. Only universities with current UGC-DEB entitlement can offer a valid degree, and approval can vary by programme and session, so check it before applying.",
+      "exams": null,
+      "eligibility": null,
+      "duration": "2 years minimum, up to 4 years. IGNOU admits in January and July.",
+      "fee": {
+        "currency": "INR",
+        "min": 58000,
+        "max": 292000,
+        "year": 2026,
+        "period": "total programme",
+        "inrMin": 58000,
+        "inrMax": 292000,
+        "rateDate": null
+      },
+      "outcomes": null,
+      "institutions": [
+        "IGNOU (about Rs 58,000 online; about Rs 64,000 to 66,000 distance)",
+        "Online Manipal (about Rs 1.8 to 2.9 lakh)",
+        "Amity University Online (about Rs 2 lakh)",
+        "NMIMS (about Rs 1.96 lakh on one source; others higher)"
+      ],
+      "sourceUrl": "https://bschool.careers360.com/courses/online-mba",
+      "extraSources": [
+        { "label": "UGC-entitled universities for online programmes 2025-26 (Careers360)", "url": "https://www.careers360.com/courses/ugc-entitled-universities-for-online-programmes-2025-26" },
+        { "label": "Online MBA fees in India 2026 (GradRight)", "url": "https://gradright.com/online-mba-fees-in-india-2026-cost-emi-roi/" },
+        { "label": "IGNOU online MBA fees (Careers360)", "url": "https://university.careers360.com/articles/ignou-online-mba-fees-odg" },
+        { "label": "UGC entitled vs recognised online degrees (Careers360)", "url": "https://www.careers360.com/courses-certifications/articles/ugc-entitled-vs-ugc-recognised-online-degree" }
+      ],
+      "lastChecked": "2026-12-06",
+      "published": false
+    },
+    {
+      "id": "study-abroad",
+      "routeKey": "study-abroad",
+      "order": 4,
+      "name": "Study-abroad MBA",
+      "summary": "MBA at universities abroad, mainly in the UK, the US, Canada and Europe. Costs vary widely by school and country.",
+      "exams": "GMAT or GRE, plus TOEFL or IELTS. Some programmes waive tests.",
+      "eligibility": null,
+      "duration": "UK and parts of Europe 10 to 16 months; US about 2 years; Canada 10 months to 2 years.",
+      "fee": {
+        "currency": "INR",
+        "min": 2000000,
+        "max": 3000000,
+        "year": null,
+        "period": "per year, top schools (indicative)",
+        "inrMin": 2000000,
+        "inrMax": 3000000,
+        "rateDate": null
+      },
+      "outcomes": null,
+      "institutions": [
+        "INSEAD (about 10 months; tuition EUR 109,860 for the August 2026 and January 2027 intakes)",
+        "London Business School (15 to 21 months; tuition GBP 123,950 for 2026; one-year MBA GBP 77,950)"
+      ],
+      "sourceUrl": "https://www.mba.com/explore-programs/study-destinations/study-abroad-best-countries-uk-vs-us-for-indian-mbas",
+      "extraSources": [
+        { "label": "INSEAD MBA financing and tuition (INSEAD)", "url": "https://www.insead.edu/master-programmes/mba/financing" },
+        { "label": "London Business School MBA fees (LBS)", "url": "https://www.london.edu/masters-degrees/mba/fees-financing-and-scholarships" },
+        { "label": "MBA abroad for Indian students (Careers360)", "url": "https://studyabroad.careers360.com/articles/mba-abroad" },
+        { "label": "GMAC Prospective Students Survey 2025", "url": "https://www.gmac.com/market-intelligence-and-research/research-library/admissions-and-application-trends/2025-gmac-prospective-students-survey-summary-report" }
+      ],
+      "lastChecked": "2026-12-06",
+      "published": false
+    }
+  ]
+}

@@ -43,5 +43,10 @@ service cloud.firestore {
       allow update: if false;
       allow delete: if false;
     }
+
+    match /mba_pathways/{id} {
+      allow read: if resource.data.published == true;
+      allow write: if false;
+    }
   }
 }

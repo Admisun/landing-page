@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import styles from "./ChatWidget.module.css";
 
 const CHAT_FUNCTION_URL =
@@ -15,6 +15,13 @@ export default function ChatWidget() {
   const toggleChat = () => {
     setOpen((prev) => !prev);
   };
+
+  // Other components (for example the MBA pathways cards) open the chat with this event.
+  useEffect(() => {
+    const openChat = () => setOpen(true);
+    window.addEventListener("admisun:open-chat", openChat);
+    return () => window.removeEventListener("admisun:open-chat", openChat);
+  }, []);
 
   const sendMessage = async () => {
     const message = input.trim();
